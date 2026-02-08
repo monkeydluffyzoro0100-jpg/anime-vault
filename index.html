@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Anime Vault – Nico Robin</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#312e81">
+
+<style>
+:root {
+  --accent: #a855f7;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: url("nico_robin.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #e5e7eb;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: -1;
+}
+
+h1 {
+  text-align: center;
+  color: var(--accent);
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(2, 6, 23, 0.95);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(168,85,247,0.3);
+}
+
+input, textarea, select, button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+input, textarea, select {
+  background: #020617;
+  color: white;
+  border: 1px solid #475569;
+}
+
+button {
+  background: var(--accent);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.entry {
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 Nico Robin’s Anime Vault</h1>
+
+<div class="container">
+
+<div class="card" id="quote"></div>
+
+<div class="card">
+  <select onchange="changeTheme(this.value)">
+    <option value="robin">Nico Robin</option>
+    <option value="crew">Straw Hat Crew</option>
+  </select>
+</div>
+
+<div class="card">
+  <input id="title" placeholder="Title">
+  <input id="category" placeholder="Category">
+  <textarea id="details" placeholder="Details"></textarea>
+  <button onclick="save()">Save</button>
+</div>
+
+<div class="card" id="entries"></div>
+
+</div>
+
+<script>
+const quotes = [
+  "History is written by people.",
+  "Sometimes the only thing you can do is laugh.",
+  "I want to live.",
+  "Knowledge is power."
+];
+
+document.getElementById("quote").innerHTML =
+  "📜 <b>Robin:</b> " + quotes[Math.floor(Math.random() * quotes.length)];
+
+let data = JSON.parse(localStorage.getItem("vault")) || [];
+
+function save() {
+  if (!title.value || !details.value) return alert("Fill required fields");
+  data.push({t:title.value,c:category.value,d:details.value});
+  localStorage.setItem("vault", JSON.stringify(data));
+  title.value = category.value = details.value = "";
+  render();
+}
+
+function render() {
+  entries.innerHTML = "";
+  data.forEach(e=>{
+    entries.innerHTML += `
+      <div class="entry">
+        <h3>${e.t}</h3>
+        <small>${e.c || "General"}</small>
+        <p>${e.d}</p>
+      </div>`;
+  });
+}
+
+function changeTheme(mode) {
+  if(mode==="crew"){
+    document.body.style.backgroundImage = "url('strawhats.jpg')";
+    document.documentElement.style.setProperty("--accent","#facc15");
+  } else {
+    document.body.style.backgroundImage = "url('nico_robin.jpg')";
+    document.documentElement.style.setProperty("--accent","#a855f7");
+  }
+}
+
+render();
+</script>
+
+<script src="sw.js"></script>
+</body>
+</html>
