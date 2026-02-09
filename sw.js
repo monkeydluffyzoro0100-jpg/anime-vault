@@ -1,18 +1,25 @@
+const CACHE = "anime-vault-v1";
+
 self.addEventListener("install", e => {
   e.waitUntil(
-    caches.open("anime-vault").then(cache => {
-      return cache.addAll([
-        "./",
-        "./index.html",
-        "./nico_robin.jpg",
-        "./strawhats.jpg"
-      ]);
-    })
+    caches.open(CACHE).then(cache => cache.addAll([
+      "./",
+      "./index.html",
+      "./manifest.json",
+      "./nico_robin.jpg",
+      "./strawhats.jpg"
+    ]))
   );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(self.clients.claim());
 });
 
 self.addEventListener("fetch", e => {
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request))
+    caches.match(e.request).then(res => res || fetch(e.request))
   );
 });
+
